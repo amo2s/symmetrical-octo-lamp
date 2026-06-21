@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nwaka Amos Chika - INS205 Assessment</title>
+    
+    <style>
+        /* CSS Reset for consistent cross-browser baseline */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Body styling utilizes Flexbox to perfectly center the main card element 
+           both vertically and horizontally within the viewport. 
+        */
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* The central card container holding all sections. 
+           Styled with padding, a subtle shadow, and rounded corners for a clean UI.
+        */
+        .card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Centers the main heading natively using text-align */
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* Section spacing for structural discipline */
+        section {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        section h2 {
+            font-size: 18px;
+            color: #444;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 10px;
+        }
+
+        ul li {
+            margin-bottom: 5px;
+        }
+
+        strong {
+            color: #111;
+        }
+
+        /* Button base styling for the mailto anchor tag.
+           Note: The background color property is omitted here because it will be 
+           overwritten inline by the JavaScript algorithm at the bottom of the script.
+        */
+        .btn {
+            display: inline-block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Hover state for user interactivity and depth feedback */
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Active state for click execution feedback */
+        .btn:active {
+            opacity: 0.7;
+        }
+
+        /* Aligning the contact section contents to the center */
+        .contact-section {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <h1>INS205 Web Application Assessment</h1>
+
+        <section>
+            <h2>Introduction</h2>
+            <ul>
+                <li><strong>Name:</strong> Nwaka Amos Chika </li>
+                <li><strong>Department:</strong> Computer Science</li>
+                <li><strong>Matriculation Number:</strong> UJ/2024/NS/0518</li>
+                <li><strong>Level:</strong> 200 Level</li>
+            </ul>
+            <p>
+                I am a full-stack developer and the founder of SliverVerse. My technical background includes building polyglot backend architectures and developing AI-driven solutions like Heal Her.
+            </p>
+        </section>
+
+        <section>
+            <h2>About This Page</h2>
+            <p>
+                This static web application is a hands-on assessment for the <strong>INS205</strong> course. Its primary purpose is to demonstrate proficiency in web structural discipline, clean code habits, and manual CSS styling using only native HTML5 and CSS within the document head.
+            </p>
+        </section>
+
+        <section class="contact-section">
+            <h2>Contact</h2>
+            <p style="margin-bottom: 15px;">Feel free to reach out regarding the assessment or other university matters.</p>
+            <a href="mailto:2024ns0518@unijos.edu.ng" id="send-btn" class="btn">Send Email</a>
+        </section>
+
+    </div>
+
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0518"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</body>
+</html>
